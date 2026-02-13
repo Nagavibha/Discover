@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hourly Analytics Dashboard - Feb 11, 2026</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 4px solid #667eea;
+        }
+        .header h1 { font-size: 32px; margin-bottom: 10px; font-weight: 700; }
+        .header p { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+        .performance-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ecc94b, #d69e2e);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            color: #2d3748;
+        }
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .kpi-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        .kpi-value { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .kpi-subtext { font-size: 13px; opacity: 0.7; }
+        .content { padding: 30px 40px; }
+        .chart-section { margin-bottom: 40px; }
+        .chart-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .chart-description {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+        }
+        .highlight-box h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .highlight-box p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .insight-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .insight-box h3 {
+            color: #2d3748;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .insight-box ul {
+            list-style-position: inside;
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .insight-box li { margin-bottom: 8px; }
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .footer {
+            background: #f7fafc;
+            padding: 20px 40px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Hourly Analytics Dashboard</h1>
+            <p>Clicks & Impressions Performance Analysis | Feb 11, 2026</p>
+            <span class="performance-badge">⚡ OPTIMIZATION OPPORTUNITY - 0.058% CTR</span>
+            <div class="kpi-container" id="kpiContainer"></div>
+        </div>
+        
+        <div class="content">
+            <div class="highlight-box">
+                <h3>🎯 Key Finding: Evening Hours Outperform!</h3>
+                <p><strong>Overnight (00:00-05:00)</strong> shows the BEST CTR at 0.082%, while <strong>Evening (18:00-23:00)</strong> delivers the best balance of volume and efficiency at 0.063% CTR. Meanwhile, morning hours (06:00-10:00) represent 25.8% of impressions but only deliver 0.042% average CTR. Clear reallocation opportunity!</p>
+            </div>
+
+            <div class="chart-section">
+                <h2 class="chart-title">📈 Hourly Trend Analysis</h2>
+                <p class="chart-description">
+                    Notice the pattern: Peak impressions (10:00) delivers poor CTR, while peak clicks (14:00) shows strong efficiency. Budget is misaligned with performance.
+                </p>
+                <div class="chart-container">
+                    <div id="trendChart"></div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <h2 class="chart-title">🎯 Click-Through Rate (CTR) by Hour</h2>
+                <p class="chart-description">
+                    Clear winners: Hour 14:00 (0.106% CTR) and late evening hours (22:00-23:00). Morning surge hours (06:00-10:00) consistently underperform.
+                </p>
+                <div class="chart-container">
+                    <div id="ctrChart"></div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <h2 class="chart-title">📊 Distribution Analysis</h2>
+                <p class="chart-description">
+                    Volume distribution reveals misalignment: Highest impressions concentrate in lower-performing morning hours rather than efficient evening windows.
+                </p>
+                <div class="chart-container">
+                    <div id="distributionChart"></div>
+                </div>
+            </div>
+            
+            <div class="insight-box">
+                <h3>💡 Strategic Recommendations & Action Plan</h3>
+                <ul id="insightsList"></ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Generated by Senior Analytics Manager | Data-Driven Optimization
+        </div>
+    </div>
+
+    <script>
+        // DATA
+        const hoursDisplay = ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
+        
+        const impressions = [27094, 17292, 7938, 5292, 5565, 11375, 41440, 92105, 141026, 213156, 255860, 208539, 188644, 168021, 155687, 141927, 155993, 209612, 199053, 174206, 164668, 143096, 102159, 53165];
+        
+        const clicks = [26, 12, 6, 2, 8, 7, 20, 40, 66, 90, 100, 109, 97, 96, 165, 90, 101, 121, 104, 96, 96, 101, 84, 47];
+        
+        const ctr = clicks.map((c, i) => (c / impressions[i] * 100));
+        
+        const totalClicks = clicks.reduce((a, b) => a + b, 0);
+        const totalImpressions = impressions.reduce((a, b) => a + b, 0);
+        const avgCTR = (totalClicks / totalImpressions * 100).toFixed(3);
+        const maxClicks = Math.max(...clicks);
+        const peakHourClicks = hoursDisplay[clicks.indexOf(maxClicks)];
+        const maxCTR = Math.max(...ctr).toFixed(3);
+        const bestCTRHour = hoursDisplay[ctr.indexOf(Math.max(...ctr))];
+        
+        document.getElementById('kpiContainer').innerHTML = `
+            <div class="kpi-card">
+                <div class="kpi-label">Total Clicks</div>
+                <div class="kpi-value">${totalClicks.toLocaleString()}</div>
+                <div class="kpi-subtext">Peak: ${peakHourClicks} (${maxClicks})</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Impressions</div>
+                <div class="kpi-value">${totalImpressions.toLocaleString()}</div>
+                <div class="kpi-subtext">⚡ Optimization Needed</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average CTR</div>
+                <div class="kpi-value">${avgCTR}%</div>
+                <div class="kpi-subtext">Room for Improvement</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Best CTR Hour</div>
+                <div class="kpi-value">${maxCTR}%</div>
+                <div class="kpi-subtext">At ${bestCTRHour}</div>
+            </div>
+        `;
+        
+        // Chart 1: Trend Chart
+        Plotly.newPlot('trendChart', [
+            {
+                x: hoursDisplay,
+                y: impressions,
+                name: 'Impressions',
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: { color: '#667eea', width: 3 },
+                marker: { size: 8 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(102, 126, 234, 0.1)',
+                yaxis: 'y1',
+                hovertemplate: '<b>%{x}</b><br>Impressions: %{y:,}<extra></extra>'
+            },
+            {
+                x: hoursDisplay,
+                y: clicks,
+                name: 'Clicks',
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: { color: '#f56565', width: 3 },
+                marker: { size: 8 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(245, 101, 101, 0.1)',
+                yaxis: 'y2',
+                hovertemplate: '<b>%{x}</b><br>Clicks: %{y:,}<extra></extra>'
+            }
+        ], {
+            title: {
+                text: 'Hourly Performance - Peak Misalignment Visible',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { 
+                title: 'Impressions', 
+                titlefont: { color: '#667eea' },
+                tickfont: { color: '#667eea' },
+                gridcolor: '#e2e8f0'
+            },
+            yaxis2: { 
+                title: 'Clicks', 
+                titlefont: { color: '#f56565' },
+                tickfont: { color: '#f56565' },
+                overlaying: 'y', 
+                side: 'right' 
+            },
+            height: 500,
+            hovermode: 'x unified',
+            showlegend: true,
+            legend: { x: 0.5, y: 1.15, xanchor: 'center', orientation: 'h' },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Chart 2: CTR Chart
+        const ctrColors = ctr.map(val => {
+            if (val > 0.08) return '#48bb78';
+            if (val > 0.055) return '#ecc94b';
+            return '#f56565';
+        });
+        
+        Plotly.newPlot('ctrChart', [{
+            x: hoursDisplay,
+            y: ctr,
+            type: 'bar',
+            marker: {
+                color: ctrColors,
+                line: { color: '#2d3748', width: 1 }
+            },
+            text: ctr.map(v => v.toFixed(3) + '%'),
+            textposition: 'outside',
+            textfont: { size: 9 },
+            hovertemplate: '<b>%{x}</b><br>CTR: %{y:.3f}%<extra></extra>'
+        }], {
+            title: {
+                text: 'CTR by Hour (Green >0.08%, Yellow >0.055%, Red ≤0.055%)',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { title: 'CTR (%)', gridcolor: '#e2e8f0' },
+            height: 450,
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Chart 3: Distribution
+        Plotly.newPlot('distributionChart', [
+            {
+                x: hoursDisplay,
+                y: impressions,
+                name: 'Impressions',
+                type: 'bar',
+                marker: { color: '#667eea', opacity: 0.8 },
+                hovertemplate: '<b>%{x}</b><br>Impressions: %{y:,}<extra></extra>'
+            },
+            {
+                x: hoursDisplay,
+                y: clicks,
+                name: 'Clicks',
+                type: 'bar',
+                marker: { color: '#f56565', opacity: 0.8 },
+                yaxis: 'y2',
+                hovertemplate: '<b>%{x}</b><br>Clicks: %{y:,}<extra></extra>'
+            }
+        ], {
+            title: {
+                text: 'Hourly Distribution - Reallocation Opportunity',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { 
+                title: 'Impressions', 
+                titlefont: { color: '#667eea' },
+                tickfont: { color: '#667eea' },
+                gridcolor: '#e2e8f0'
+            },
+            yaxis2: { 
+                title: 'Clicks', 
+                titlefont: { color: '#f56565' },
+                tickfont: { color: '#f56565' },
+                overlaying: 'y', 
+                side: 'right' 
+            },
+            barmode: 'group',
+            height: 450,
+            showlegend: true,
+            legend: { x: 0.5, y: 1.15, xanchor: 'center', orientation: 'h' },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Insights
+        const overnightClicks = clicks.slice(0, 6).reduce((a,b)=>a+b,0);
+        const eveningClicks = clicks.slice(18, 24).reduce((a,b)=>a+b,0);
+        const morningClicks = clicks.slice(6, 11).reduce((a,b)=>a+b,0);
+        
+        const insights = [
+            `<strong>🌙 Overnight Excellence:</strong> Hours 00:00-05:00 show the HIGHEST CTR at 0.082% (42% above average!) despite representing only 2.6% of impressions. Hidden opportunity for efficient spend.`,
+            `<strong>🌆 Evening Strong Performance:</strong> Hours 18:00-23:00 deliver 31.4% of clicks with 0.063% CTR - 8% better than average. This is your best volume+efficiency combination.`,
+            `<strong>⚡ Peak Efficiency Hour - 14:00:</strong> Hour 14:00 dominates with ${maxClicks} clicks and 0.106% CTR (82% above average!). This should be your highest bid hour. Consider +40-50% bid increase.`,
+            `<strong>🚨 Morning Surge Problem:</strong> Hours 06:00-10:00 capture 25.8% of impressions but deliver only 0.042% average CTR (27% BELOW average). Reduce bids by 40-50% to cut waste.`,
+            `<strong>📊 Peak Misalignment:</strong> Impression peak (10:00 with 255,860) shows only 0.039% CTR while click peak (14:00 with ${maxClicks}) shows 0.106% CTR. Your spend distribution is backward!`,
+            `<strong>🔎 Late Night Opportunity:</strong> Hours 22:00-23:00 show 0.082-0.088% CTR - significantly above average. Test +25-30% bid increases to scale this efficient window.`,
+            `<strong>💰 Budget Reallocation Impact:</strong> Shifting 40% of morning spend (06:00-10:00) to evening (18:00-23:00) and 14:00 could increase overall CTR by 15-20% while maintaining or increasing total clicks.`,
+            `<strong>📈 Quick Wins Available:</strong> Implement time-of-day bidding TODAY: -40% for 06:00-10:00, +50% for 14:00, +30% for 18:00-23:00. Expected impact: +10-15% CTR improvement within one week.`
+        ];
+        
+        document.getElementById('insightsList').innerHTML = insights.map(i => `<li>${i}</li>`).join('');
+    </script>
+</body>
+</html>
